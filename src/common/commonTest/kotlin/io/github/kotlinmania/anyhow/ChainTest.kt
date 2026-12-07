@@ -1,4 +1,4 @@
-// port-lint: source tests/test_chain.rs
+// port-lint: tests tests/test_chain.rs
 package io.github.kotlinmania.anyhow
 
 import kotlin.test.Test

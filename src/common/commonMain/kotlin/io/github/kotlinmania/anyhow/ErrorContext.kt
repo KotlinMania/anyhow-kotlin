@@ -153,17 +153,17 @@ public fun interface ContextSupplier {
 /**
  * Provides the `context` method for [Result].
  */
-public sealed interface Context<out T, out E> {
+public sealed class Context<out T, out E> {
     /**
      * Wrap the error value with additional context.
      */
-    public fun context(context: Any): Result<T, Error>
+    public abstract fun context(context: Any): Result<T, Error>
 
     /**
      * Wrap the error value with additional context that is evaluated lazily only once an error does
      * occur.
      */
-    public fun withContext(context: ContextSupplier): Result<T, Error>
+    public abstract fun withContext(context: ContextSupplier): Result<T, Error>
 }
 
 public inline fun <T, E> Context<T, E>.withContext(crossinline context: () -> Any): Result<T, Error> =
