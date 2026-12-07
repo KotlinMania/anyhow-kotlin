@@ -1,4 +1,4 @@
-// port-lint: source fmt.rs
+// port-lint: tests fmt.rs
 package io.github.kotlinmania.anyhow
 
 import kotlin.test.Test

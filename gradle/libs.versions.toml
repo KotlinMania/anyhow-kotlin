@@ -11,7 +11,7 @@ ktlintEngine = "1.8.0"
 kotlinxBenchmark = "0.5.0"
 
 androidxTestRunner = "1.7.0"
-rustLang = "0.3.2"
+rustLang = "0.3.5"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -33,12 +33,9 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
-thiserror-kotlin = { module = "io.github.kotlinmania:thiserror-kotlin", version = "0.2.1" }
+thiserror-kotlin = { module = "io.github.kotlinmania:thiserror-kotlin", version = "0.2.2" }
 
 [bundles]
 anyhow-commonTest = [
   "thiserror-kotlin",
-]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
 ]

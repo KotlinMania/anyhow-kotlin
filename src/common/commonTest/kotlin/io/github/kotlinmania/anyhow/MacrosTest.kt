@@ -1,4 +1,4 @@
-// port-lint: source tests/test_macros.rs
+// port-lint: tests tests/test_macros.rs
 package io.github.kotlinmania.anyhow
 
 import kotlin.test.Test
@@ -15,6 +15,7 @@ class MacrosTest {
 
     @Test
     fun testEnsure() {
+        // Kotlin functions do not perform Rust macro token stringification, so condition messages are passed explicitly.
         val f1 = { ensure(1 + 1 == 2, "This is correct") }
         assertTrue(f1().isSuccess)
 
@@ -37,4 +38,7 @@ class MacrosTest {
         val err = anyhow("unterminated \${..} expression")
         assertEquals("unterminated \${..} expression", err.toString())
     }
+
+    // Upstream test_ensure_nonbool (&bool macro deref) and test_temporaries (async Send+Sync drop across .await)
+    // rely on Rust macro expansion and async borrow-checker temporary lifetimes with no Kotlin equivalent.
 }

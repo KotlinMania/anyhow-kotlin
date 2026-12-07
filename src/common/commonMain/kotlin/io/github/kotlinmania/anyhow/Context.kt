@@ -190,7 +190,7 @@ internal interface Sealed
 
 internal class SealedResult<T, E : StdError>(
     private val value: Result<T, E>,
-) : Context<T, E>,
+) : Context<T, E>(),
     Sealed {
     override fun context(context: Any): Result<T, Error> = value.context(context)
 
@@ -199,7 +199,7 @@ internal class SealedResult<T, E : StdError>(
 
 internal class SealedResultThrowable<T, E : Throwable>(
     private val value: Result<T, E>,
-) : Context<T, E>,
+) : Context<T, E>(),
     Sealed {
     override fun context(context: Any): Result<T, Error> = value.context(context)
 
@@ -208,7 +208,7 @@ internal class SealedResultThrowable<T, E : Throwable>(
 
 internal class SealedOption<T>(
     private val value: T?,
-) : Context<T, Nothing>,
+) : Context<T, Nothing>(),
     Sealed {
     override fun context(context: Any): Result<T, Error> =
         when (val v = value) {
