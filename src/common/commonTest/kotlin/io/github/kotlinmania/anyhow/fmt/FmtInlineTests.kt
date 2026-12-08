@@ -9,7 +9,7 @@ public class FmtInlineTests {
         val input = "verify\nthis"
         val expected = "    2: verify\n       this"
         val output = RustAllocString.new()
-        Indented(inner = output, number = 2, started = false).writeStr(input.asStr())
+        Indented(inner = output, number = 2, started = false).writeStr(input)
         check(expected == output)
     }
 
@@ -18,7 +18,7 @@ public class FmtInlineTests {
         val input = "verify\nthis"
         val expected = "   12: verify\n       this"
         val output = RustAllocString.new()
-        Indented(inner = output, number = 12, started = false).writeStr(input.asStr())
+        Indented(inner = output, number = 12, started = false).writeStr(input)
         check(expected == output)
     }
 
@@ -27,7 +27,7 @@ public class FmtInlineTests {
         val input = "verify\nthis"
         val expected = "    verify\n    this"
         val output = RustAllocString.new()
-        Indented(inner = output, number = null, started = false).writeStr(input.asStr())
+        Indented(inner = output, number = null, started = false).writeStr(input)
         check(expected == output)
     }
 }

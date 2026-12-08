@@ -8,24 +8,25 @@ import io.github.kotlinmania.anyhow.error.ErrorImpl
 import io.github.kotlinmania.anyhow.error.constructFromDisplay
 import io.github.kotlinmania.anyhow.error.context
 import io.github.kotlinmania.anyhow.error.provide
+import io.github.kotlinmania.anyhow.ok
 import io.github.kotlinmania.rustlang.core.error.Request
 import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.fmt.writeFmt
 import io.github.kotlinmania.rustlang.core.result.Result
 
-public interface StdError {
+internal interface StdError {
     public fun <C> extContext(context: C): Error
 }
 
-public fun <C> Error.extContext(context: C): Error = this.context(context)
+internal fun <C> Error.extContext(context: C): Error = this.context(context)
 
 public fun <T, E, C> Result<T, E>.context(context: C): Result<T, Error> where E : StdError {
     // Not using mapErr to save 2 useless frames off the captured backtrace
     // in extContext.
     return when (this) { is Result.Ok -> {
         val ok = this.okValue()
-        Result.Ok<T, Error>(ok)
+        ok(ok)
     }; is Result.Err -> {
         val error = this.errValue()
         Result.Err<T, Error>(error.extContext(context))
@@ -35,7 +36,7 @@ public fun <T, E, C> Result<T, E>.context(context: C): Result<T, Error> where E 
 public fun <T, E, C> Result<T, E>.withContext(context: () -> C): Result<T, Error> where E : StdError =
     when (this) { is Result.Ok -> {
         val ok = this.okValue()
-        Result.Ok<T, Error>(ok)
+        ok(ok)
     }; is Result.Err -> {
         val error = this.errValue()
         Result.Err<T, Error>(error.extContext(context()))
@@ -68,7 +69,7 @@ public fun <T, C> T?.context(context: C): Result<T, Error> {
         null -> Result.Err<T, Error>(Error.constructFromDisplay(context, Backtrace.capture()))
         else -> {
             val ok = this!!
-            Result.Ok<T, Error>(ok)
+            ok(ok)
         }
     }
 }
@@ -78,21 +79,21 @@ public fun <T, C> T?.withContext(context: () -> C): Result<T, Error> =
         null -> Result.Err<T, Error>(Error.constructFromDisplay(context(), Backtrace.capture()))
         else -> {
             val ok = this!!
-            Result.Ok<T, Error>(ok)
+            ok(ok)
         }
     }
 
 public fun <C, E> ContextError<C, E>.fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { DebugStruct(f, "Error").field("context", Quoted(this.context)).field("source", this.error).finish(); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
-public fun <C, E> ContextError<C, E>.source(): StdError? where E : StdError = this.error
+internal fun <C, E> ContextError<C, E>.source(): StdError? where E : StdError = this.error
 
-public fun <C, E> ContextError<C, E>.provide(request: Request) where E : StdError {
+internal fun <C, E> ContextError<C, E>.provide(request: Request) where E : StdError {
     io.github.kotlinmania.anyhow.nightly.provide(this.error, request)
 }
 
-@kotlin.jvm.JvmName("ContextErrorSourceOverload2") public fun <C> ContextError<C, Error>.source(): StdError? = ErrorImpl.error(this.error.inner.byRef())
+@kotlin.jvm.JvmName("ContextErrorSourceOverload2") internal fun <C> ContextError<C, Error>.source(): StdError? = ErrorImpl.error(this.error.inner.byRef())
 
-@kotlin.jvm.JvmName("ContextErrorProvideOverload2") public fun <C> ContextError<C, Error>.provide(request: Request) {
+@kotlin.jvm.JvmName("ContextErrorProvideOverload2") internal fun <C> ContextError<C, Error>.provide(request: Request) {
     this.error.provide(request)
 }
 
@@ -109,7 +110,7 @@ public open class Quoted<C>(
         formatter.append('"')
         when (val tryResult = Quoted(formatter).writeFmt("${this.value}")) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(tryResult.errValue()) }
         formatter.append('"')
-        return Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        return ok(Unit)
     }
 
     public companion object

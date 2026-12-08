@@ -10,6 +10,7 @@ import io.github.kotlinmania.anyhow.fmt.debug
 import io.github.kotlinmania.anyhow.fmt.display
 import io.github.kotlinmania.anyhow.nightly.provideRefBacktrace
 import io.github.kotlinmania.anyhow.nightly.requestRefBacktrace
+import io.github.kotlinmania.anyhow.ok
 import io.github.kotlinmania.anyhow.ptr.Mut
 import io.github.kotlinmania.anyhow.ptr.Own
 import io.github.kotlinmania.anyhow.ptr.Ref
@@ -35,27 +36,27 @@ import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.asPtr
 
 public fun interface FnCallback {
-    public operator fun invoke(arg0: Own<ErrorImpl>)
+    public operator fun invoke(arg0: Own<ErrorImpl<Unit>>)
 }
 
 public fun interface FnCallback1 {
-    public operator fun invoke(arg0: Ref<ErrorImpl>): Ref<StdError>
+    public operator fun invoke(arg0: Ref<ErrorImpl<Unit>>): Ref<StdError>
 }
 
 public fun interface FnCallback2 {
-    public operator fun invoke(arg0: Own<ErrorImpl>): StdError
+    public operator fun invoke(arg0: Own<ErrorImpl<Unit>>): StdError
 }
 
 public fun interface FnCallback3 {
-    public operator fun invoke(arg0: Ref<ErrorImpl>, arg1: RustTypeId): Ref<Unit>?
+    public operator fun invoke(arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId): Ref<Unit>?
 }
 
 public fun interface FnCallback4 {
-    public operator fun invoke(arg0: Own<ErrorImpl>, arg1: RustTypeId)
+    public operator fun invoke(arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId)
 }
 
 public fun interface FnCallback5 {
-    public operator fun invoke(arg0: Ref<ErrorImpl>): Backtrace?
+    public operator fun invoke(arg0: Ref<ErrorImpl<Unit>>): Backtrace?
 }
 
 /**
@@ -159,14 +160,14 @@ public fun Error.Companion.fromBoxed(boxedError: StdError): Error {
 }
 
 public fun <E> Error.Companion.constructFromStd(error: E, backtrace: Backtrace?): Error where E : StdError {
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<E>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<E>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<E>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> objectDowncast<E>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<E>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<E>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<E>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDowncast<E>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
     // Safety: passing vtable that operates on the right type E.
     return Error.construct(error, vtable, backtrace)
 }
 
 public fun <M> Error.Companion.constructFromAdhoc(message: M, backtrace: Backtrace?): Error {
     val error: MessageError<M> = MessageError(message)
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<MessageError<M>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<MessageError<M>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<MessageError<M>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> objectDowncast<M>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<MessageError<M>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<MessageError<M>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<MessageError<M>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDowncast<M>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
     // Safety: MessageError is repr(transparent) so it is okay for the
     // vtable to allow casting the MessageError<M> to M.
     return Error.construct(error, vtable, backtrace)
@@ -174,7 +175,7 @@ public fun <M> Error.Companion.constructFromAdhoc(message: M, backtrace: Backtra
 
 public fun <M> Error.Companion.constructFromDisplay(message: M, backtrace: Backtrace?): Error {
     val error: DisplayError<M> = DisplayError(message)
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<DisplayError<M>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<DisplayError<M>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<DisplayError<M>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> objectDowncast<M>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<DisplayError<M>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<DisplayError<M>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<DisplayError<M>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDowncast<M>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
     // Safety: DisplayError is repr(transparent) so it is okay for the
     // vtable to allow casting the DisplayError<M> to M.
     return Error.construct(error, vtable, backtrace)
@@ -182,14 +183,14 @@ public fun <M> Error.Companion.constructFromDisplay(message: M, backtrace: Backt
 
 public fun <C, E> Error.Companion.constructFromContext(context: C, error: E, backtrace: Backtrace?): Error where E : StdError {
     val error1: ContextError<C, E> = ContextError(context = context, error = error)
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<ContextError<C, E>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<ContextError<C, E>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<ContextError<C, E>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> contextDowncast<C, E>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> contextDropRest<C, E>(arg0, arg1) }, objectBacktrace = ::noBacktrace)
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<ContextError<C, E>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<ContextError<C, E>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<ContextError<C, E>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> contextDowncast<C, E>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> contextDropRest<C, E>(arg0, arg1) }, objectBacktrace = ::noBacktrace)
     // Safety: passing vtable that operates on the right type.
     return Error.construct(error1, vtable, backtrace)
 }
 
 public fun Error.Companion.constructFromBoxed(error: StdError, backtrace: Backtrace?): Error {
     val error1 = BoxedError(error)
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<BoxedError>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<BoxedError>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<BoxedError>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> objectDowncast<StdError>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<BoxedError>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<BoxedError>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<BoxedError>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDowncast<StdError>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> objectDropFront(arg0, arg1) }, objectBacktrace = ::noBacktrace)
     // Safety: BoxedError is repr(transparent) so it is okay for the vtable
     // to allow casting to Holder<dynamic StdError + ThreadSafe>.
     return Error.construct(error1, vtable, backtrace)
@@ -246,7 +247,7 @@ public fun <E> Error.Companion.construct(error: E, vtable: ErrorVTable, backtrac
  */
 public fun <C> Error.context(context: C): Error {
     val error: ContextError<C, Error> = ContextError(context = context, error = this)
-    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl> -> objectRef<ContextError<C, Error>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl> -> objectBoxed<ContextError<C, Error>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl> -> objectReallocateBoxed<ContextError<C, Error>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl>, arg1: RustTypeId -> contextChainDowncast<C>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl>, arg1: RustTypeId -> contextChainDropRest<C>(arg0, arg1) }, objectBacktrace = { arg0: Ref<ErrorImpl> -> contextBacktrace(arg0) })
+    val vtable = ErrorVTable(objectDrop = { arg0: Own<ErrorImpl<Unit>> -> objectDrop(arg0) }, objectRef = { arg0: Ref<ErrorImpl<Unit>> -> objectRef<ContextError<C, Error>>(arg0) }, objectBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectBoxed<ContextError<C, Error>>(arg0) }, objectReallocateBoxed = { arg0: Own<ErrorImpl<Unit>> -> objectReallocateBoxed<ContextError<C, Error>>(arg0) }, objectDowncast = { arg0: Ref<ErrorImpl<Unit>>, arg1: RustTypeId -> contextChainDowncast<C>(arg0, arg1) }, objectDropRest = { arg0: Own<ErrorImpl<Unit>>, arg1: RustTypeId -> contextChainDropRest<C>(arg0, arg1) }, objectBacktrace = { arg0: Ref<ErrorImpl<Unit>> -> contextBacktrace(arg0) })
     // As the cause is anyhow.Error, we already have a backtrace for it.
     val backtrace = null
     // Safety: passing vtable that operates on the right type.
@@ -356,7 +357,7 @@ public inline fun <reified E> Error.downcast(): Result<E, Error> {
         val error = addr1.cast().read()
         // Drop rest of the data structure outside of E.
         (vtable((outer).deref().inner.ptr).objectDropRest)((outer).deref().inner, target)
-        Result.Ok<E, Error>(error)
+        ok(error)
     }
 }
 
@@ -532,7 +533,7 @@ public open class ErrorVTable(
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal fun objectDrop(e: Own<ErrorImpl>) {
+internal fun objectDrop(e: Own<ErrorImpl<Unit>>) {
     // Cast back to ErrorImpl<E> so that the allocator receives the correct
     // Layout to deallocate the Holder's memory.
     val unerasedOwn = e.cast()
@@ -540,7 +541,7 @@ internal fun objectDrop(e: Own<ErrorImpl>) {
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal fun objectDropFront(e: Own<ErrorImpl>, target: RustTypeId) {
+internal fun objectDropFront(e: Own<ErrorImpl<Unit>>, target: RustTypeId) {
     // Drop the fields of ErrorImpl other than E as well as the Holder allocation,
     // without dropping E itself. This is used by downcast after doing a
     // ptr.read to take ownership of the E.
@@ -549,28 +550,28 @@ internal fun objectDropFront(e: Own<ErrorImpl>, target: RustTypeId) {
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal fun <E> objectRef(e: Ref<ErrorImpl>): Ref<StdError> where E : StdError {
+internal fun <E> objectRef(e: Ref<ErrorImpl<Unit>>): Ref<StdError> where E : StdError {
     // Attach E's native StdError vtable onto a pointer to self._object.
     val unerasedRef = e.cast()
     return Ref.fromRaw<StdError>(NonNull.newUnchecked(addrOf(rustDerefPtr<ErrorImpl<E>>(unerasedRef.asPtr()).obj).castMut()))
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal fun <E> objectBoxed(e: Own<ErrorImpl>): StdError where E : StdError {
+internal fun <E> objectBoxed(e: Own<ErrorImpl<Unit>>): StdError where E : StdError {
     // Attach ErrorImpl<E>'s native StdError vtable. The StdError impl is below.
     val unerasedOwn = e.cast()
     return unerasedOwn.boxed()
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal fun <E> objectReallocateBoxed(e: Own<ErrorImpl>): StdError where E : StdError {
+internal fun <E> objectReallocateBoxed(e: Own<ErrorImpl<Unit>>): StdError where E : StdError {
     // Attach E's native StdError vtable.
     val unerasedOwn = e.cast()
     return unerasedOwn.boxed().obj
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-internal inline fun <reified E> objectDowncast(e: Ref<ErrorImpl>, target: RustTypeId): Ref<Unit>? =
+internal inline fun <reified E> objectDowncast(e: Ref<ErrorImpl<Unit>>, target: RustTypeId): Ref<Unit>? =
     if (RustTypeId.of<E>() == target) {
         // Caller is looking for an E pointer and e is ErrorImpl<E>, take a
         // pointer to its E field.
@@ -580,10 +581,10 @@ internal inline fun <reified E> objectDowncast(e: Ref<ErrorImpl>, target: RustTy
         null
     }
 
-internal fun noBacktrace(e: Ref<ErrorImpl>): Backtrace? = null
+internal fun noBacktrace(e: Ref<ErrorImpl<Unit>>): Backtrace? = null
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<C, E>>.
-internal inline fun <reified C, reified E> contextDowncast(e: Ref<ErrorImpl>, target: RustTypeId): Ref<Unit>? =
+internal inline fun <reified C, reified E> contextDowncast(e: Ref<ErrorImpl<Unit>>, target: RustTypeId): Ref<Unit>? =
     if (RustTypeId.of<C>() == target) {
         val unerasedRef = e.cast()
         val unerased = unerasedRef.deref()
@@ -597,7 +598,7 @@ internal inline fun <reified C, reified E> contextDowncast(e: Ref<ErrorImpl>, ta
     }
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<C, E>>.
-internal inline fun <reified C> contextDropRest(e: Own<ErrorImpl>, target: RustTypeId) {
+internal inline fun <reified C> contextDropRest(e: Own<ErrorImpl<Unit>>, target: RustTypeId) {
     // Called after downcasting by value to either the C or the E and doing a
     // ptr.read to take ownership of that value.
     if (RustTypeId.of<C>() == target) {
@@ -610,7 +611,7 @@ internal inline fun <reified C> contextDropRest(e: Own<ErrorImpl>, target: RustT
 }
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<C, Error>>.
-internal inline fun <reified C> contextChainDowncast(e: Ref<ErrorImpl>, target: RustTypeId): Ref<Unit>? {
+internal inline fun <reified C> contextChainDowncast(e: Ref<ErrorImpl<Unit>>, target: RustTypeId): Ref<Unit>? {
     val unerasedRef = e.cast()
     val unerased = unerasedRef.deref()
     return if (RustTypeId.of<C>() == target) {
@@ -623,7 +624,7 @@ internal inline fun <reified C> contextChainDowncast(e: Ref<ErrorImpl>, target: 
 }
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<C, Error>>.
-internal inline fun <reified C> contextChainDropRest(e: Own<ErrorImpl>, target: RustTypeId) {
+internal inline fun <reified C> contextChainDropRest(e: Own<ErrorImpl<Unit>>, target: RustTypeId) {
     // Called after downcasting by value to either the C or one of the causes
     // and doing a ptr.read to take ownership of that value.
     if (RustTypeId.of<C>() == target) {
@@ -643,7 +644,7 @@ internal inline fun <reified C> contextChainDropRest(e: Own<ErrorImpl>, target: 
 }
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<C, Error>>.
-internal fun contextBacktrace(e: Ref<ErrorImpl>): Backtrace? {
+internal fun contextBacktrace(e: Ref<ErrorImpl<Unit>>): Backtrace? {
     val unerasedRef = e.cast()
     val unerased = unerasedRef.deref()
     val backtrace = ErrorImpl.backtrace(unerased.obj.error.inner.byRef())
@@ -660,7 +661,7 @@ public open class ErrorImpl<E>(
     // different alignment.
     public var obj: E,
 ) {
-    public open fun erase(): Ref<ErrorImpl> {
+    public open fun erase(): Ref<ErrorImpl<Unit>> {
         // Erase the concrete type of E but preserve the vtable in self.vtable
         // for manipulating the resulting thin pointer. This is analogous to an
         // unsize coercion.

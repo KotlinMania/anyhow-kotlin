@@ -3,12 +3,14 @@ package io.github.kotlinmania.anyhow.ensure
 
 import io.github.kotlinmania.anyhow.Error
 import io.github.kotlinmania.anyhow.error.msg
+import io.github.kotlinmania.anyhow.ok
 import io.github.kotlinmania.rustlang.alloc.string.RustAllocString
 import io.github.kotlinmania.rustlang.core.fmt.write
 import io.github.kotlinmania.rustlang.core.io.write.Write
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.UnresolvedTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.asPtr
+import io.github.kotlinmania.rustlang.core.mem.linearSliceView
 import io.github.kotlinmania.rustlang.core.mem.maybeuninit.MaybeUninit
 import io.github.kotlinmania.rustlang.core.ptr.constptr.add
 import io.github.kotlinmania.rustlang.core.ptr.constptr.cast
@@ -25,7 +27,7 @@ public interface BothDebug {
     public fun dispatchEnsure(msg: String): Error
 }
 
-public fun <A, B> Pair<A, B>.dispatchEnsure(msg: String): Error = render(msg.asStr(), this.first, this.second)
+public fun <A, B> Pair<A, B>.dispatchEnsure(msg: String): Error = render(msg, this.first, this.second)
 
 public interface NotBothDebug {
     public fun dispatchEnsure(msg: String): Error
@@ -38,10 +40,10 @@ public open class Buf internal constructor(
     public var bytes: MutableList<MaybeUninit<UByte>> = bytesCtorArg
         internal set
 
-    public open fun asStr(): String = fromUtf8Unchecked(Slice.fromRawParts(this.bytes.asPtr().cast(), this.written))
+    public open fun asStr(): String = fromUtf8Unchecked(linearSliceView(this.bytes.asPtr().cast(), this.written, PrimitiveLayouts.U8))
 
     public override fun writeStr(s: String): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        if (s.bytes().any({ b -> b == 32u.toUByte() || b == 10u.toUByte() })) {
+        if (ArrayDeque(s.encodeToByteArray().map { it.toUByte() }).any({ b -> b == 32u.toUByte() || b == 10u.toUByte() })) {
             return Result.Err<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(io.github.kotlinmania.rustlang.core.fmt.Error())
         }
         val remaining = this.bytes.size - this.written
@@ -52,7 +54,7 @@ public open class Buf internal constructor(
             copyNonoverlapping<UByte>(s.encodeToByteArray().asPtr(), this.bytes.asMutPtr().add(this.written, UnresolvedTypeLayout<MaybeUninit<UByte>>()).cast(), s.length, typeLayoutT = PrimitiveLayouts.U8)
         }
         this.written += s.length
-        return Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        return ok(Unit)
     }
 
     public companion object {
@@ -78,11 +80,11 @@ internal fun render(msg: String, lhs: Any, rhs: Any): Error {
             // "(msg) ((lhs) vs (rhs))"
             val len = msg.length + 2 + lhsStr.length + 4 + rhsStr.length + 1
             val string = RustAllocString.withCapacity(len)
-            string.pushStr(msg.asStr())
+            string.pushStr(msg)
             string.pushStr(" (")
-            string.pushStr(lhsStr.asStr())
+            string.pushStr(lhsStr)
             string.pushStr(" vs ")
-            string.pushStr(rhsStr.asStr())
+            string.pushStr(rhsStr)
             string.push(')')
             return Error.msg(string)
         }

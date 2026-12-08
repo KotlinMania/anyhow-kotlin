@@ -39,9 +39,9 @@ public interface StdError {
  *     val config = when (val tryResult = readToString("cluster.json")) { is RustResult.Ok -> tryResult.okValue(); is RustResult.Err -> return RustResult.Err<Unit, Error>(tryResult.errValue()) }
  *     val map: ClusterMap = when (val tryResult = fromStr(config)) { is RustResult.Ok -> tryResult.okValue(); is RustResult.Err -> return RustResult.Err<Unit, Error>(tryResult.errValue()) }
  *     println("cluster info: $map")
- *     return RustResult.Ok<Unit, Error>(Unit)
+ *     return ok(Unit)
  * }
- * return RustResult.Ok<Unit, Error>(Unit)
+ * return ok(Unit)
  * ```
  */
 public typealias Result<T, E> = io.github.kotlinmania.rustlang.core.result.Result<T, E>
@@ -71,7 +71,7 @@ public typealias Result<T, E> = io.github.kotlinmania.rustlang.core.result.Resul
  *     when (val tryResult = it.detach().context("Failed to detach the important thing")) { is RustResult.Ok -> tryResult.okValue(); is RustResult.Err -> return RustResult.Err<Vec<UByte, Global>, Error>(tryResult.errValue()) }
  *     val path = it.path
  *     val content = when (val tryResult = read(path).withContext({ RustAllocString.from("Failed to read instrs from ${path.display()}") })) { is RustResult.Ok -> tryResult.okValue(); is RustResult.Err -> return RustResult.Err<Vec<UByte, Global>, Error>(tryResult.errValue()) }
- *     return RustResult.Ok<Vec<UByte, Global>, Error>(content)
+ *     return ok(content)
  * }
  * ```
  *

@@ -4,7 +4,7 @@ package io.github.kotlinmania.anyhow.fmt
 import io.github.kotlinmania.anyhow.backtrace.backtrace
 import io.github.kotlinmania.anyhow.chain.Chain
 import io.github.kotlinmania.anyhow.error.ErrorImpl
-import io.github.kotlinmania.anyhow.error.source
+import io.github.kotlinmania.anyhow.ok
 import io.github.kotlinmania.anyhow.ptr.Ref
 import io.github.kotlinmania.rustlang.alloc.string.ToString
 import io.github.kotlinmania.rustlang.core.fmt.Error
@@ -12,20 +12,20 @@ import io.github.kotlinmania.rustlang.core.io.write.Write
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.std.backtrace.BacktraceStatus
 
-public fun ErrorImpl.Companion.display(thisRef: Ref<ErrorImpl>, f: StringBuilder): Result<Unit, Error> {
+public fun ErrorImpl.Companion.display(thisRef: Ref<ErrorImpl<Unit>>, f: StringBuilder): Result<Unit, Error> {
     f.append("${ErrorImpl.error(thisRef)}")
-    if (f.alternate()) {
+    if (false) {
         val chain = ErrorImpl.chain(thisRef)
         for (cause in chain.skip(1)) {
             f.append(": $cause")
         }
     }
-    return Result.Ok<Unit, Error>(Unit)
+    return ok(Unit)
 }
 
-public fun ErrorImpl.Companion.debug(thisRef: Ref<ErrorImpl>, f: StringBuilder): Result<Unit, Error> {
+public fun ErrorImpl.Companion.debug(thisRef: Ref<ErrorImpl<Unit>>, f: StringBuilder): Result<Unit, Error> {
     val error = ErrorImpl.error(thisRef)
-    if (f.alternate()) {
+    if (false) {
         return run { f.append((error).toString()); Result.Ok<Unit, Error>(Unit) }
     }
     f.append("$error")
@@ -64,7 +64,7 @@ public fun ErrorImpl.Companion.debug(thisRef: Ref<ErrorImpl>, f: StringBuilder):
             f.append("$backtrace1")
         }
     }
-    return Result.Ok<Unit, Error>(Unit)
+    return ok(Unit)
 }
 
 public open class Indented<D>(
@@ -96,5 +96,5 @@ public fun <T> Indented<T>.writeStr(s: String): Result<Unit, Error> where T : Wr
         }
         this.inner.writeStr(line)
     }
-    return Result.Ok<Unit, Error>(Unit)
+    return ok(Unit)
 }

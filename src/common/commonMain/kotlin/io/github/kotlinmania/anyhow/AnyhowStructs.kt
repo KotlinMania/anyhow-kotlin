@@ -109,14 +109,14 @@ import io.github.kotlinmania.anyhow.ptr.Own
  * ```
  */
 public open class Error internal constructor(
-    innerCtorArg: Own<ErrorImpl>,
+    innerCtorArg: Own<ErrorImpl<Unit>>,
 ) {
-    public var inner: Own<ErrorImpl> = innerCtorArg
+    public var inner: Own<ErrorImpl<Unit>> = innerCtorArg
         internal set
 
     public companion object {
         public operator fun invoke(
-            inner: Own<ErrorImpl>,
+            inner: Own<ErrorImpl<Unit>>,
         ): Error = Error(
             innerCtorArg = inner,
         )
