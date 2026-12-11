@@ -2,128 +2,141 @@
 === Complete Source Symbol Inventory ===
 Types, API declarations, functions, properties/constants, enum variants and aliases.
 Name/owner presence is distinct from parameter/body/overload parity reported above. Parser warnings remain review requirements.
-PRESENT type Backtrace at tmp/anyhow/src/backtrace.rs:8 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:5
-PRESENT type Backtrace at tmp/anyhow/src/backtrace.rs:82 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:5
-PRESENT type BacktraceStatus at tmp/anyhow/src/backtrace.rs:86 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:137
-PRESENT enum_variant BacktraceStatus::Unsupported at tmp/anyhow/src/backtrace.rs:87 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:138
-PRESENT enum_variant BacktraceStatus::Disabled at tmp/anyhow/src/backtrace.rs:88 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:139
-PRESENT enum_variant BacktraceStatus::Captured at tmp/anyhow/src/backtrace.rs:89 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:140
-PRESENT type Inner at tmp/anyhow/src/backtrace.rs:92 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:143
+PRESENT type Backtrace at tmp/anyhow/src/backtrace.rs:8 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:33
+PRESENT type Backtrace at tmp/anyhow/src/backtrace.rs:82 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:33
+PRESENT type BacktraceStatus at tmp/anyhow/src/backtrace.rs:86 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:177
+MISSING_SYMBOL enum_variant BacktraceStatus::Unsupported at tmp/anyhow/src/backtrace.rs:87
+MISSING_SYMBOL enum_variant BacktraceStatus::Disabled at tmp/anyhow/src/backtrace.rs:88
+MISSING_SYMBOL enum_variant BacktraceStatus::Captured at tmp/anyhow/src/backtrace.rs:89
+PRESENT type Inner at tmp/anyhow/src/backtrace.rs:92 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:206
 MISSING_SYMBOL enum_variant Inner::Unsupported at tmp/anyhow/src/backtrace.rs:93
 MISSING_SYMBOL enum_variant Inner::Disabled at tmp/anyhow/src/backtrace.rs:94
 MISSING_SYMBOL enum_variant Inner::Captured at tmp/anyhow/src/backtrace.rs:95
-PRESENT type Capture at tmp/anyhow/src/backtrace.rs:98 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:153
-PRESENT type BacktraceFrame at tmp/anyhow/src/backtrace.rs:104 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:182
-PRESENT type BacktraceSymbol at tmp/anyhow/src/backtrace.rs:109 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:199
-PRESENT type BytesOrWide at tmp/anyhow/src/backtrace.rs:116 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:231
+PRESENT type Capture at tmp/anyhow/src/backtrace.rs:98 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:212
+PRESENT type BacktraceFrame at tmp/anyhow/src/backtrace.rs:104 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:257
+PRESENT type BacktraceSymbol at tmp/anyhow/src/backtrace.rs:109 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:281
+PRESENT type BytesOrWide at tmp/anyhow/src/backtrace.rs:116 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:333
 MISSING_SYMBOL enum_variant BytesOrWide::Bytes at tmp/anyhow/src/backtrace.rs:117
 MISSING_SYMBOL enum_variant BytesOrWide::Wide at tmp/anyhow/src/backtrace.rs:118
-PRESENT function fmt at tmp/anyhow/src/backtrace.rs:122 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:241
-PRESENT function fmt at tmp/anyhow/src/backtrace.rs:148 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:241
-PRESENT function fmt at tmp/anyhow/src/backtrace.rs:156 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:241
-PRESENT function fmt at tmp/anyhow/src/backtrace.rs:178 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:241
-PRESENT function enabled at tmp/anyhow/src/backtrace.rs:192 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:69
-PRESENT function capture at tmp/anyhow/src/backtrace.rs:211 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:71
-PRESENT function create at tmp/anyhow/src/backtrace.rs:222 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:78
-PRESENT function status at tmp/anyhow/src/backtrace.rs:252 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:106
-PRESENT function fmt at tmp/anyhow/src/backtrace.rs:262 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:241
-PRESENT type LazilyResolvedCapture at tmp/anyhow/src/backtrace.rs:311 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:243
-PRESENT function new at tmp/anyhow/src/backtrace.rs:317 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:249
-PRESENT function force at tmp/anyhow/src/backtrace.rs:324 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:251
-PRESENT function resolve at tmp/anyhow/src/backtrace.rs:344 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:160
-PRESENT function output_filename at tmp/anyhow/src/backtrace.rs:370 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:256
-PRESENT function _assert_send_sync at tmp/anyhow/src/backtrace.rs:407 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:279
-EXTRA_TARGET_SYMBOL property Backtrace::inner at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:6
-EXTRA_TARGET_SYMBOL property Backtrace::frames at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:12
-EXTRA_TARGET_SYMBOL function Backtrace::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:31
-EXTRA_TARGET_SYMBOL type Inner::Unsupported at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:144
-EXTRA_TARGET_SYMBOL type Inner::Disabled at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:146
-EXTRA_TARGET_SYMBOL type Inner::Captured at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:148
-EXTRA_TARGET_SYMBOL property Inner::Captured::capture at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:149
-EXTRA_TARGET_SYMBOL property Capture::actualStart at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:154
-EXTRA_TARGET_SYMBOL property Capture::resolved at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:155
-EXTRA_TARGET_SYMBOL property Capture::frames at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:156
-EXTRA_TARGET_SYMBOL property Capture::rawText at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:157
-EXTRA_TARGET_SYMBOL property BacktraceFrame::frame at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:183
-EXTRA_TARGET_SYMBOL property BacktraceFrame::symbols at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:184
-EXTRA_TARGET_SYMBOL property BacktraceSymbol::name at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:200
-EXTRA_TARGET_SYMBOL property BacktraceSymbol::filename at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:201
-EXTRA_TARGET_SYMBOL property BacktraceSymbol::lineno at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:202
-EXTRA_TARGET_SYMBOL property BacktraceSymbol::colno at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:203
-EXTRA_TARGET_SYMBOL type BytesOrWide::Bytes at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:232
-EXTRA_TARGET_SYMBOL property BytesOrWide::Bytes::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:233
-EXTRA_TARGET_SYMBOL type BytesOrWide::Wide at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:236
-EXTRA_TARGET_SYMBOL property BytesOrWide::Wide::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:237
-EXTRA_TARGET_SYMBOL property LazilyResolvedCapture::capture at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:244
-EXTRA_TARGET_SYMBOL function assert at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:283
-EXTRA_TARGET_SYMBOL function backtrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:285
-EXTRA_TARGET_SYMBOL function backtraceIfAbsent at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:287
-EXTRA_TARGET_SYMBOL function backtraceIfAbsent at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Backtrace.kt:289
-PRESENT type Chain at tmp/anyhow/src/chain.rs:11 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:33
-PRESENT type ChainState at tmp/anyhow/src/chain.rs:16 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:128
+MISSING_SYMBOL function fmt at tmp/anyhow/src/backtrace.rs:122
+MISSING_SYMBOL function fmt at tmp/anyhow/src/backtrace.rs:148
+MISSING_SYMBOL function fmt at tmp/anyhow/src/backtrace.rs:156
+MISSING_SYMBOL function fmt at tmp/anyhow/src/backtrace.rs:178
+MISSING_SYMBOL function enabled at tmp/anyhow/src/backtrace.rs:192
+MISSING_SYMBOL function capture at tmp/anyhow/src/backtrace.rs:211
+MISSING_SYMBOL function create at tmp/anyhow/src/backtrace.rs:222
+MISSING_SYMBOL function status at tmp/anyhow/src/backtrace.rs:252
+MISSING_SYMBOL function fmt at tmp/anyhow/src/backtrace.rs:262
+PRESENT type LazilyResolvedCapture at tmp/anyhow/src/backtrace.rs:311 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:398
+MISSING_SYMBOL function new at tmp/anyhow/src/backtrace.rs:317
+MISSING_SYMBOL function force at tmp/anyhow/src/backtrace.rs:324
+MISSING_SYMBOL function resolve at tmp/anyhow/src/backtrace.rs:344
+PRESENT function output_filename at tmp/anyhow/src/backtrace.rs:370 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:435
+PRESENT function _assert_send_sync at tmp/anyhow/src/backtrace.rs:407 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/Backtrace.kt:10
+EXTRA_TARGET_SYMBOL property Backtrace::handle at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/Backtrace.kt:5
+EXTRA_TARGET_SYMBOL property Backtrace::ptr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/Backtrace.kt:7
+EXTRA_TARGET_SYMBOL property Backtrace::inner at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:34
+EXTRA_TARGET_SYMBOL function Backtrace::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:36
+EXTRA_TARGET_SYMBOL function Backtrace::status at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:58
+EXTRA_TARGET_SYMBOL function Backtrace::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:65
+EXTRA_TARGET_SYMBOL function Backtrace::Companion::enabled at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:117
+EXTRA_TARGET_SYMBOL function Backtrace::Companion::capture at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:143
+EXTRA_TARGET_SYMBOL function Backtrace::Companion::create at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:153
+EXTRA_TARGET_SYMBOL type BacktraceStatus::Unsupported at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:178
+EXTRA_TARGET_SYMBOL type BacktraceStatus::Disabled at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:179
+EXTRA_TARGET_SYMBOL type BacktraceStatus::Captured at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:180
+EXTRA_TARGET_SYMBOL function BacktraceStatus::kmDiscriminant at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:182
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toByte at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:189
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toUByte at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:191
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toShort at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:193
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toUShort at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:195
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toInt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:197
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toUInt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:199
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toLong at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:201
+EXTRA_TARGET_SYMBOL function BacktraceStatus::toULong at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:203
+EXTRA_TARGET_SYMBOL type Inner::Unsupported at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:207
+EXTRA_TARGET_SYMBOL type Inner::Disabled at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:208
+EXTRA_TARGET_SYMBOL type Inner::Captured at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:209
+EXTRA_TARGET_SYMBOL property Inner::Captured::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:209
+EXTRA_TARGET_SYMBOL property Capture::actualStart at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:213
+EXTRA_TARGET_SYMBOL property Capture::resolved at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:214
+EXTRA_TARGET_SYMBOL property Capture::frames at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:217
+EXTRA_TARGET_SYMBOL function Capture::resolve at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:220
+EXTRA_TARGET_SYMBOL function Capture::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:245
+EXTRA_TARGET_SYMBOL property BacktraceFrame::frame at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:258
+EXTRA_TARGET_SYMBOL property BacktraceFrame::symbols at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:261
+EXTRA_TARGET_SYMBOL function BacktraceFrame::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:264
+EXTRA_TARGET_SYMBOL function BacktraceFrame::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:271
+EXTRA_TARGET_SYMBOL property BacktraceSymbol::filename at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:283
+EXTRA_TARGET_SYMBOL property BacktraceSymbol::lineno at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:284
+EXTRA_TARGET_SYMBOL property BacktraceSymbol::colno at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:285
+EXTRA_TARGET_SYMBOL property BacktraceSymbol::name at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:287
+EXTRA_TARGET_SYMBOL function BacktraceSymbol::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:290
+EXTRA_TARGET_SYMBOL function BacktraceSymbol::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:319
+EXTRA_TARGET_SYMBOL type BytesOrWide::Bytes at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:334
+EXTRA_TARGET_SYMBOL property BytesOrWide::Bytes::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:335
+EXTRA_TARGET_SYMBOL function BytesOrWide::Bytes::component1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:338
+EXTRA_TARGET_SYMBOL function BytesOrWide::Bytes::copy at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:340
+EXTRA_TARGET_SYMBOL function BytesOrWide::Bytes::equals at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:342
+EXTRA_TARGET_SYMBOL function BytesOrWide::Bytes::hashCode at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:349
+EXTRA_TARGET_SYMBOL function BytesOrWide::Bytes::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:352
+EXTRA_TARGET_SYMBOL type BytesOrWide::Wide at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:359
+EXTRA_TARGET_SYMBOL property BytesOrWide::Wide::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:360
+EXTRA_TARGET_SYMBOL function BytesOrWide::Wide::component1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:363
+EXTRA_TARGET_SYMBOL function BytesOrWide::Wide::copy at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:365
+EXTRA_TARGET_SYMBOL function BytesOrWide::Wide::equals at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:367
+EXTRA_TARGET_SYMBOL function BytesOrWide::Wide::hashCode at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:374
+EXTRA_TARGET_SYMBOL function BytesOrWide::Wide::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:377
+EXTRA_TARGET_SYMBOL function BytesOrWide::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:385
+EXTRA_TARGET_SYMBOL property LazilyResolvedCapture::sync at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:399
+EXTRA_TARGET_SYMBOL property LazilyResolvedCapture::capture at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:402
+EXTRA_TARGET_SYMBOL function LazilyResolvedCapture::force at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:405
+EXTRA_TARGET_SYMBOL function LazilyResolvedCapture::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:422
+EXTRA_TARGET_SYMBOL function LazilyResolvedCapture::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/backtrace/capture/Capture.kt:430
+PRESENT type Chain at tmp/anyhow/src/chain.rs:11 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:11
+PRESENT type ChainState at tmp/anyhow/src/chain.rs:16 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:89
 MISSING_SYMBOL enum_variant ChainState::Linked at tmp/anyhow/src/chain.rs:17
 MISSING_SYMBOL enum_variant ChainState::Buffered at tmp/anyhow/src/chain.rs:21
-PRESENT function new at tmp/anyhow/src/chain.rs:28 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:60
-PRESENT type_alias Item at tmp/anyhow/src/chain.rs:36 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:5
-PRESENT function next at tmp/anyhow/src/chain.rs:38 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:47
-PRESENT function size_hint at tmp/anyhow/src/chain.rs:50 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:65
-PRESENT function next_back at tmp/anyhow/src/chain.rs:58 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:70
-PRESENT function len at tmp/anyhow/src/chain.rs:77 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:90
-PRESENT function default at tmp/anyhow/src/chain.rs:95 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:123
-EXTRA_TARGET_SYMBOL type SizeHint at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:10
-EXTRA_TARGET_SYMBOL property SizeHint::lower at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:11
-EXTRA_TARGET_SYMBOL property SizeHint::upper at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:12
-EXTRA_TARGET_SYMBOL property Chain::state at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:34
-EXTRA_TARGET_SYMBOL function Chain::hasNext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:36
-EXTRA_TARGET_SYMBOL function Chain::next at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:42
-EXTRA_TARGET_SYMBOL function clone at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:108
-EXTRA_TARGET_SYMBOL type ChainState::Linked at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:129
-EXTRA_TARGET_SYMBOL property ChainState::Linked::next at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:130
-EXTRA_TARGET_SYMBOL type ChainState::Buffered at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:133
-EXTRA_TARGET_SYMBOL property ChainState::Buffered::rest at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Chain.kt:134
-PARSER_REVIEW src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt: parser errors; symbol inventory may be incomplete
-MISSING_SYMBOL type StdError at tmp/anyhow/src/context.rs:12
-PRESENT function ext_context at tmp/anyhow/src/context.rs:23 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:21
-PRESENT function ext_context at tmp/anyhow/src/context.rs:33 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:21
-PRESENT function context at tmp/anyhow/src/context.rs:46 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:63
-PRESENT function with_context at tmp/anyhow/src/context.rs:58 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:83
-PRESENT function context at tmp/anyhow/src/context.rs:91 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:63
-PRESENT function with_context at tmp/anyhow/src/context.rs:103 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:83
-PRESENT function fmt at tmp/anyhow/src/context.rs:120 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:160
-PRESENT function fmt at tmp/anyhow/src/context.rs:132 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:160
-PRESENT function source at tmp/anyhow/src/context.rs:142 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:139
-PRESENT function provide at tmp/anyhow/src/context.rs:147 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:142
-PRESENT function source at tmp/anyhow/src/context.rs:156 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:139
-PRESENT function provide at tmp/anyhow/src/context.rs:161 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:142
-PRESENT type Quoted at tmp/anyhow/src/context.rs:166 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:154
-PRESENT function fmt at tmp/anyhow/src/context.rs:172 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:160
-PRESENT function write_str at tmp/anyhow/src/context.rs:181 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:171
-PRESENT type Sealed at tmp/anyhow/src/context.rs:189 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:195
-EXTRA_TARGET_SYMBOL type ext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:5
-EXTRA_TARGET_SYMBOL type ext::StdError at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:6
-EXTRA_TARGET_SYMBOL function ext::StdError::extContext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:7
-EXTRA_TARGET_SYMBOL function toResult at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:95
-EXTRA_TARGET_SYMBOL function toResultWith at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:101
-EXTRA_TARGET_SYMBOL function toResultWith at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:107
-EXTRA_TARGET_SYMBOL function contextErrorDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:151
-EXTRA_TARGET_SYMBOL property Quoted::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:155
-EXTRA_TARGET_SYMBOL function Quoted::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:157
-EXTRA_TARGET_SYMBOL type QuotedWriter at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:167
-EXTRA_TARGET_SYMBOL property QuotedWriter::out at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:168
-EXTRA_TARGET_SYMBOL function escapeDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:175
-EXTRA_TARGET_SYMBOL function escapeDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:183
-EXTRA_TARGET_SYMBOL type SealedResult at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:197
-EXTRA_TARGET_SYMBOL property SealedResult::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:198
-EXTRA_TARGET_SYMBOL function SealedResult::context at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:201
-EXTRA_TARGET_SYMBOL function SealedResult::withContext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:203
-EXTRA_TARGET_SYMBOL type SealedResultThrowable at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:206
-EXTRA_TARGET_SYMBOL property SealedResultThrowable::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:207
-EXTRA_TARGET_SYMBOL function SealedResultThrowable::context at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:210
-EXTRA_TARGET_SYMBOL function SealedResultThrowable::withContext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:212
-EXTRA_TARGET_SYMBOL type SealedOption at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:215
-EXTRA_TARGET_SYMBOL property SealedOption::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:216
-EXTRA_TARGET_SYMBOL function SealedOption::context at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:219
-EXTRA_TARGET_SYMBOL function SealedOption::withContext at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Context.kt:225
+MISSING_SYMBOL function new at tmp/anyhow/src/chain.rs:28
+MISSING_SYMBOL type_alias Item at tmp/anyhow/src/chain.rs:36
+MISSING_SYMBOL function next at tmp/anyhow/src/chain.rs:38
+MISSING_SYMBOL function size_hint at tmp/anyhow/src/chain.rs:50
+MISSING_SYMBOL function next_back at tmp/anyhow/src/chain.rs:58
+MISSING_SYMBOL function len at tmp/anyhow/src/chain.rs:77
+MISSING_SYMBOL function default at tmp/anyhow/src/chain.rs:95
+EXTRA_TARGET_SYMBOL property Chain::state at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:12
+EXTRA_TARGET_SYMBOL function Chain::iterator at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:14
+EXTRA_TARGET_SYMBOL function Chain::next at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:23
+EXTRA_TARGET_SYMBOL function Chain::sizeHint at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:38
+EXTRA_TARGET_SYMBOL function Chain::nextBack at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:43
+EXTRA_TARGET_SYMBOL function Chain::len at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:64
+EXTRA_TARGET_SYMBOL function Chain::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:83
+EXTRA_TARGET_SYMBOL function Chain::Companion::default at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:85
+EXTRA_TARGET_SYMBOL type ChainState::Linked at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:90
+EXTRA_TARGET_SYMBOL property ChainState::Linked::next at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:90
+EXTRA_TARGET_SYMBOL type ChainState::Buffered at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:91
+EXTRA_TARGET_SYMBOL property ChainState::Buffered::rest at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/chain/Chain.kt:91
+PRESENT type StdError at tmp/anyhow/src/context.rs:12 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:18
+PRESENT function ext_context at tmp/anyhow/src/context.rs:23 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:22
+PRESENT function ext_context at tmp/anyhow/src/context.rs:33 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:22
+PRESENT function context at tmp/anyhow/src/context.rs:46 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:65
+PRESENT function with_context at tmp/anyhow/src/context.rs:58 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:77
+PRESENT function context at tmp/anyhow/src/context.rs:91 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:65
+PRESENT function with_context at tmp/anyhow/src/context.rs:103 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:77
+PRESENT function fmt at tmp/anyhow/src/context.rs:120 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:86
+PRESENT function fmt at tmp/anyhow/src/context.rs:132 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:86
+PRESENT function source at tmp/anyhow/src/context.rs:142 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:94
+PRESENT function provide at tmp/anyhow/src/context.rs:147 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:96
+PRESENT function source at tmp/anyhow/src/context.rs:156 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:94
+PRESENT function provide at tmp/anyhow/src/context.rs:161 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:96
+PRESENT type Quoted at tmp/anyhow/src/context.rs:166 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:100
+PRESENT function fmt at tmp/anyhow/src/context.rs:172 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:86
+PRESENT function write_str at tmp/anyhow/src/context.rs:181 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:119
+MISSING_SYMBOL type Sealed at tmp/anyhow/src/context.rs:189
+EXTRA_TARGET_SYMBOL function StdError::extContext at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:19
+EXTRA_TARGET_SYMBOL property Quoted::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:101
+EXTRA_TARGET_SYMBOL property Quoted::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:103
+EXTRA_TARGET_SYMBOL function Quoted::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/context/Context.kt:109
 PARSER_REVIEW tmp/anyhow/src/ensure.rs: parser errors; symbol inventory may be incomplete
 PARSER_REVIEW tmp/anyhow/src/ensure.rs:134-134: ERROR ERROR
 PARSER_REVIEW tmp/anyhow/src/ensure.rs:134-134: ERROR ERROR
@@ -483,146 +496,341 @@ PARSER_REVIEW tmp/anyhow/src/ensure.rs:869-869: ERROR ERROR
 PARSER_REVIEW tmp/anyhow/src/ensure.rs:869-869: ERROR ERROR
 PARSER_REVIEW tmp/anyhow/src/ensure.rs:873-873: ERROR ERROR
 PARSER_REVIEW tmp/anyhow/src/ensure.rs:873-873: ERROR ERROR
-PRESENT type BothDebug at tmp/anyhow/src/ensure.rs:10 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:4
-PRESENT function __dispatch_ensure at tmp/anyhow/src/ensure.rs:19 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:19
-PRESENT type NotBothDebug at tmp/anyhow/src/ensure.rs:25 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:15
-PRESENT function __dispatch_ensure at tmp/anyhow/src/ensure.rs:30 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:19
-PRESENT type Buf at tmp/anyhow/src/ensure.rs:35 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:29
-PRESENT function new at tmp/anyhow/src/ensure.rs:41 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:36
-PRESENT function as_str at tmp/anyhow/src/ensure.rs:48 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:42
-PRESENT function write_str at tmp/anyhow/src/ensure.rs:59 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:44
-PRESENT function render at tmp/anyhow/src/ensure.rs:81 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:60
-EXTRA_TARGET_SYMBOL function BothDebug::dispatchEnsure at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:5
-EXTRA_TARGET_SYMBOL function bothDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:10
-EXTRA_TARGET_SYMBOL function NotBothDebug::dispatchEnsure at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:16
-EXTRA_TARGET_SYMBOL function notBothDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:24
-EXTRA_TARGET_SYMBOL property Buf::bytes at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:30
-EXTRA_TARGET_SYMBOL property Buf::written at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:31
-EXTRA_TARGET_SYMBOL function fancyEnsure at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ensure.kt:85
-PRESENT function new at tmp/anyhow/src/error.rs:30 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:275
-PRESENT function msg at tmp/anyhow/src/error.rs:77 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:283
-PRESENT function from_boxed at tmp/anyhow/src/error.rs:140 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:288
-PRESENT function construct_from_std at tmp/anyhow/src/error.rs:147 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:293
-PRESENT function construct_from_adhoc at tmp/anyhow/src/error.rs:170 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:311
-PRESENT function construct_from_display at tmp/anyhow/src/error.rs:198 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:331
-PRESENT function construct_from_context at tmp/anyhow/src/error.rs:227 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:351
-PRESENT function construct_from_boxed at tmp/anyhow/src/error.rs:260 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:372
-PRESENT function construct at tmp/anyhow/src/error.rs:293 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:392
-PRESENT function context at tmp/anyhow/src/error.rs:372 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:124
-PRESENT function backtrace at tmp/anyhow/src/error.rs:432 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:200
-PRESENT function chain at tmp/anyhow/src/error.rs:459 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:182
-PRESENT function root_cause at tmp/anyhow/src/error.rs:470 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:189
-PRESENT function is at tmp/anyhow/src/error.rs:482 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:149
-PRESENT function downcast at tmp/anyhow/src/error.rs:490 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:156
-PRESENT function downcast_ref at tmp/anyhow/src/error.rs:554 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:174
-PRESENT function downcast_mut at tmp/anyhow/src/error.rs:568 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:172
-PRESENT function into_boxed_dyn_error at tmp/anyhow/src/error.rs:622 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:209
-PRESENT function reallocate_into_boxed_dyn_error_without_backtrace at tmp/anyhow/src/error.rs:663 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:217
-PRESENT function provide at tmp/anyhow/src/error.rs:675 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:222
-PRESENT function thiserror_provide at tmp/anyhow/src/error.rs:686 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:226
-PRESENT function from at tmp/anyhow/src/error.rs:697 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:266
-PRESENT type_alias Target at tmp/anyhow/src/error.rs:705 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:7
-PRESENT function deref at tmp/anyhow/src/error.rs:707 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:235
-PRESENT function deref_mut at tmp/anyhow/src/error.rs:714 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:237
-PRESENT function fmt at tmp/anyhow/src/error.rs:720 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:241
-PRESENT function fmt at tmp/anyhow/src/error.rs:726 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:241
-PRESENT function drop at tmp/anyhow/src/error.rs:732 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:251
-PRESENT type ErrorVTable at tmp/anyhow/src/error.rs:740 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:9
-PRESENT function object_drop at tmp/anyhow/src/error.rs:757 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:401
-PRESENT function object_drop_front at tmp/anyhow/src/error.rs:765 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:405
-PRESENT function object_ref at tmp/anyhow/src/error.rs:775 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:413
-PRESENT function object_boxed at tmp/anyhow/src/error.rs:788 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:415
-PRESENT function object_reallocate_boxed at tmp/anyhow/src/error.rs:799 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:417
-PRESENT function object_downcast at tmp/anyhow/src/error.rs:809 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:426
-PRESENT function no_backtrace at tmp/anyhow/src/error.rs:832 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:431
-PRESENT function context_downcast at tmp/anyhow/src/error.rs:839 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:452
-PRESENT function context_drop_rest at tmp/anyhow/src/error.rs:859 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:468
-PRESENT function context_chain_downcast at tmp/anyhow/src/error.rs:876 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:490
-PRESENT function context_chain_drop_rest at tmp/anyhow/src/error.rs:892 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:502
-PRESENT function context_backtrace at tmp/anyhow/src/error.rs:920 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:510
-PRESENT type ErrorImpl at tmp/anyhow/src/error.rs:934 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:19
-PRESENT function vtable at tmp/anyhow/src/error.rs:944 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:86
-PRESENT type ContextError at tmp/anyhow/src/error.rs:952 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:77
-PRESENT function erase at tmp/anyhow/src/error.rs:958 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:31
-PRESENT function error at tmp/anyhow/src/error.rs:967 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:51
-PRESENT function error_mut at tmp/anyhow/src/error.rs:974 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:53
-PRESENT function backtrace at tmp/anyhow/src/error.rs:985 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:200
-PRESENT function provide at tmp/anyhow/src/error.rs:1002 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:222
-PRESENT function chain at tmp/anyhow/src/error.rs:1010 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:182
-PRESENT function source at tmp/anyhow/src/error.rs:1019 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:33
-PRESENT function provide at tmp/anyhow/src/error.rs:1024 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:222
-PRESENT function fmt at tmp/anyhow/src/error.rs:1033 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:241
-PRESENT function fmt at tmp/anyhow/src/error.rs:1042 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:241
-PRESENT function from at tmp/anyhow/src/error.rs:1050 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:266
-PRESENT function from at tmp/anyhow/src/error.rs:1058 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:266
-PRESENT function from at tmp/anyhow/src/error.rs:1066 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:266
-PRESENT function as_ref at tmp/anyhow/src/error.rs:1073 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:270
-PRESENT function as_ref at tmp/anyhow/src/error.rs:1080 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:270
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectDrop at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:10
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectRef at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:11
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectBoxed at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:12
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectReallocateBoxed at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:13
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectDowncast at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:14
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectDropRest at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:15
-EXTRA_TARGET_SYMBOL property ErrorVTable::objectBacktrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:16
-EXTRA_TARGET_SYMBOL property ErrorImpl::vtable at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:20
-EXTRA_TARGET_SYMBOL property ErrorImpl::backtrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:21
-EXTRA_TARGET_SYMBOL property ErrorImpl::`object` at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:22
-EXTRA_TARGET_SYMBOL function ErrorImpl::source at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:24
-EXTRA_TARGET_SYMBOL function ErrorImpl::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:26
-EXTRA_TARGET_SYMBOL property ContextError::context at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:78
-EXTRA_TARGET_SYMBOL property ContextError::error at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:79
-EXTRA_TARGET_SYMBOL function ContextError::source at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:81
-EXTRA_TARGET_SYMBOL function ContextError::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:83
-EXTRA_TARGET_SYMBOL type ThrowableStdError at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:88
-EXTRA_TARGET_SYMBOL property ThrowableStdError::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:89
-EXTRA_TARGET_SYMBOL function ThrowableStdError::source at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:91
-EXTRA_TARGET_SYMBOL function ThrowableStdError::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:96
-EXTRA_TARGET_SYMBOL function throwableAsStdError at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:99
-EXTRA_TARGET_SYMBOL function errorSource at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:106
-EXTRA_TARGET_SYMBOL function errorImplError at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:112
-EXTRA_TARGET_SYMBOL function errorImplBacktrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:114
-EXTRA_TARGET_SYMBOL function errorImplChain at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:116
-EXTRA_TARGET_SYMBOL function `is` at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:147
-EXTRA_TARGET_SYMBOL function isType at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:151
-EXTRA_TARGET_SYMBOL function displayString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:202
-EXTRA_TARGET_SYMBOL function debugString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:204
-EXTRA_TARGET_SYMBOL function unwrapTarget at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:419
-EXTRA_TARGET_SYMBOL function objectDowncastMessage at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:436
-EXTRA_TARGET_SYMBOL function objectDowncastDisplay at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:444
-EXTRA_TARGET_SYMBOL function objectDowncastBoxed at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:476
-EXTRA_TARGET_SYMBOL function contextChainObjectRef at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:484
-EXTRA_TARGET_SYMBOL function contextChainObjectBoxed at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:486
-EXTRA_TARGET_SYMBOL function contextChainObjectReallocateBoxed at src/commonMain/kotlin/io/github/kotlinmania/anyhow/StdError.kt:488
-PRESENT function display at tmp/anyhow/src/fmt.rs:7 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:4
-PRESENT function debug at tmp/anyhow/src/fmt.rs:20 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:58
-PRESENT type Indented at tmp/anyhow/src/fmt.rs:69 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:99
-PRESENT function write_str at tmp/anyhow/src/fmt.rs:79 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:105
+PRESENT type BothDebug at tmp/anyhow/src/ensure.rs:10 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:26
+PRESENT function __dispatch_ensure at tmp/anyhow/src/ensure.rs:19 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:30
+PRESENT type NotBothDebug at tmp/anyhow/src/ensure.rs:25 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:32
+PRESENT function __dispatch_ensure at tmp/anyhow/src/ensure.rs:30 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:30
+PRESENT type Buf at tmp/anyhow/src/ensure.rs:35 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:36
+MISSING_SYMBOL function new at tmp/anyhow/src/ensure.rs:41
+MISSING_SYMBOL function as_str at tmp/anyhow/src/ensure.rs:48
+MISSING_SYMBOL function write_str at tmp/anyhow/src/ensure.rs:59
+PRESENT function render at tmp/anyhow/src/ensure.rs:81 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:73
+EXTRA_TARGET_SYMBOL function BothDebug::dispatchEnsure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:27
+EXTRA_TARGET_SYMBOL function NotBothDebug::dispatchEnsure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:33
+EXTRA_TARGET_SYMBOL property Buf::written at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:38
+EXTRA_TARGET_SYMBOL property Buf::bytes at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:40
+EXTRA_TARGET_SYMBOL function Buf::asStr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:43
+EXTRA_TARGET_SYMBOL function Buf::writeStr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:45
+EXTRA_TARGET_SYMBOL function Buf::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:61
+EXTRA_TARGET_SYMBOL function Buf::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:69
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:95
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:97
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_2 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:99
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_3 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:101
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_4 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:103
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_5 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:105
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_6 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:107
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_7 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:109
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_8 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:111
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_9 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:113
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_10 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:115
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_11 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:117
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_12 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:119
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_13 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:121
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_14 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:123
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_15 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:125
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_16 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:127
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_17 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:129
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_18 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:131
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_19 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:133
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_20 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:135
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_21 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:137
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_22 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:139
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_23 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:141
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_24 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:143
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_25 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:145
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_26 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:147
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_27 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:149
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_28 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:151
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_29 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:153
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_30 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:155
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_31 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:157
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_32 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:159
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_33 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:161
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_34 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:163
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_35 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:165
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_36 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:167
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_37 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:169
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_38 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:171
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_39 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:173
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_40 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:175
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_41 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:177
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_42 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:179
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_43 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:181
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_44 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:183
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_45 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:185
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_46 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:187
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_47 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:189
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_48 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:191
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_49 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:193
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_50 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:195
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_51 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:197
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_52 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:199
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_53 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:201
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_54 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:203
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_55 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:205
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_56 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:207
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_57 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:209
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_58 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:211
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_59 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:213
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_60 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:215
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_61 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:217
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_62 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:219
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_63 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:221
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_64 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:223
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_65 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:225
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_66 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:227
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_67 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:229
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_68 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:231
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_69 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:233
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_70 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:235
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_71 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:237
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_72 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:239
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_73 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:241
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_74 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:243
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_75 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:245
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_76 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:247
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_77 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:249
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_78 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:251
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_79 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:253
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_80 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:255
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_81 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:257
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_82 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:259
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_83 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:261
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_84 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:263
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_85 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:265
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_86 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:267
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_87 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:269
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_88 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:271
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_89 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:273
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_90 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:275
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_91 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:277
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_92 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:279
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_93 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:281
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_94 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:283
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_95 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:285
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_96 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:287
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_97 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:289
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_98 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:291
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_99 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:293
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_100 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:295
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_101 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:297
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_102 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:299
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_103 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:301
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_104 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:303
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_105 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:305
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_106 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:307
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_107 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:309
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_108 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:311
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_109 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:313
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_110 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:315
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_111 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:317
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_112 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:319
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_113 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:321
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_114 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:323
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_115 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:325
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_116 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:327
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_117 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:329
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_118 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:331
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_119 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:333
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_120 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:335
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_121 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:337
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_122 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:339
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_123 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:341
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_124 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:343
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_125 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:345
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_126 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:347
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_127 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:349
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_128 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:351
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_129 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:353
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_130 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:355
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_131 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:357
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_132 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:359
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_133 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:361
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_134 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:363
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_135 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:365
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_136 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:367
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_137 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:369
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_138 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:371
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_139 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:373
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_140 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:375
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_141 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:377
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_142 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:379
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_143 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:381
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_144 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:383
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_145 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:385
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_146 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:387
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_147 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:389
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_148 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:391
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_149 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:393
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_150 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:395
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_151 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:397
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_152 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:399
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_153 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:401
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_154 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:403
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_155 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:405
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_156 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:407
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_157 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:409
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_158 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:411
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_159 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:413
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_160 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:415
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_161 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:417
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_162 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:419
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_163 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:421
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_164 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:423
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_165 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:425
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_166 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:427
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_167 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:429
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_168 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:431
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_169 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:433
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_170 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:435
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_171 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:437
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_172 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:439
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_173 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:441
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_174 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:443
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_175 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:445
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_176 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:447
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_177 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:449
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_178 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:451
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_179 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:453
+EXTRA_TARGET_SYMBOL property PARSE_ENSURE_TEMPLATE_180 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:455
+EXTRA_TARGET_SYMBOL property FANCY_ENSURE_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:457
+EXTRA_TARGET_SYMBOL property FALLBACK_ENSURE_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:459
+EXTRA_TARGET_SYMBOL property FALLBACK_ENSURE_TEMPLATE_1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:461
+EXTRA_TARGET_SYMBOL property FALLBACK_ENSURE_TEMPLATE_2 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:463
+EXTRA_TARGET_SYMBOL property FALLBACK_ENSURE_TEMPLATE_3 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:465
+EXTRA_TARGET_SYMBOL function parseEnsure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:467
+EXTRA_TARGET_SYMBOL function fancyEnsure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:653
+EXTRA_TARGET_SYMBOL function fallbackEnsure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ensure/Ensure.kt:656
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:38: offset-preserving fun-interface grammar adaptation
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:42: offset-preserving fun-interface grammar adaptation
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:46: offset-preserving fun-interface grammar adaptation
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:50: offset-preserving fun-interface grammar adaptation
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:54: offset-preserving fun-interface grammar adaptation
+PARSER_REVIEW src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:58: offset-preserving fun-interface grammar adaptation
+PRESENT function new at tmp/anyhow/src/error.rs:30 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:71
+PRESENT function msg at tmp/anyhow/src/error.rs:77 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:106
+PRESENT function from_boxed at tmp/anyhow/src/error.rs:140 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:153
+PRESENT function construct_from_std at tmp/anyhow/src/error.rs:147 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:162
+PRESENT function construct_from_adhoc at tmp/anyhow/src/error.rs:170 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:168
+PRESENT function construct_from_display at tmp/anyhow/src/error.rs:198 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:176
+PRESENT function construct_from_context at tmp/anyhow/src/error.rs:227 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:184
+PRESENT function construct_from_boxed at tmp/anyhow/src/error.rs:260 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:191
+PRESENT function construct at tmp/anyhow/src/error.rs:293 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:204
+PRESENT function context at tmp/anyhow/src/error.rs:372 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:248
+PRESENT function backtrace at tmp/anyhow/src/error.rs:432 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:286
+PRESENT function chain at tmp/anyhow/src/error.rs:459 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:315
+PRESENT function root_cause at tmp/anyhow/src/error.rs:470 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:324
+MISSING_SYMBOL function is at tmp/anyhow/src/error.rs:482
+PRESENT function downcast at tmp/anyhow/src/error.rs:490 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:339
+PRESENT function downcast_ref at tmp/anyhow/src/error.rs:554 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:380
+PRESENT function downcast_mut at tmp/anyhow/src/error.rs:568 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:393
+PRESENT function into_boxed_dyn_error at tmp/anyhow/src/error.rs:622 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:444
+PRESENT function reallocate_into_boxed_dyn_error_without_backtrace at tmp/anyhow/src/error.rs:663 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:483
+PRESENT function provide at tmp/anyhow/src/error.rs:675 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:756
+PRESENT function thiserror_provide at tmp/anyhow/src/error.rs:686 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:497
+MISSING_SYMBOL function from at tmp/anyhow/src/error.rs:697
+MISSING_SYMBOL type_alias Target at tmp/anyhow/src/error.rs:705
+PRESENT function deref at tmp/anyhow/src/error.rs:707 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:510
+PRESENT function deref_mut at tmp/anyhow/src/error.rs:714 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:512
+PRESENT function fmt at tmp/anyhow/src/error.rs:720 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:514
+PRESENT function fmt at tmp/anyhow/src/error.rs:726 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:514
+PRESENT function drop at tmp/anyhow/src/error.rs:732 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:516
+PRESENT type ErrorVTable at tmp/anyhow/src/error.rs:740 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:523
+PRESENT function object_drop at tmp/anyhow/src/error.rs:757 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:536
+PRESENT function object_drop_front at tmp/anyhow/src/error.rs:765 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:544
+PRESENT function object_ref at tmp/anyhow/src/error.rs:775 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:553
+PRESENT function object_boxed at tmp/anyhow/src/error.rs:788 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:560
+PRESENT function object_reallocate_boxed at tmp/anyhow/src/error.rs:799 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:567
+PRESENT function object_downcast at tmp/anyhow/src/error.rs:809 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:574
+PRESENT function no_backtrace at tmp/anyhow/src/error.rs:832 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:584
+PRESENT function context_downcast at tmp/anyhow/src/error.rs:839 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:587
+PRESENT function context_drop_rest at tmp/anyhow/src/error.rs:859 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:601
+PRESENT function context_chain_downcast at tmp/anyhow/src/error.rs:876 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:614
+PRESENT function context_chain_drop_rest at tmp/anyhow/src/error.rs:892 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:627
+PRESENT function context_backtrace at tmp/anyhow/src/error.rs:920 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:647
+PRESENT type ErrorImpl at tmp/anyhow/src/error.rs:934 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:657
+PRESENT function vtable at tmp/anyhow/src/error.rs:944 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:715
+PRESENT type ContextError at tmp/anyhow/src/error.rs:952 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:722
+MISSING_SYMBOL function erase at tmp/anyhow/src/error.rs:958
+MISSING_SYMBOL function error at tmp/anyhow/src/error.rs:967
+MISSING_SYMBOL function error_mut at tmp/anyhow/src/error.rs:974
+PRESENT function backtrace at tmp/anyhow/src/error.rs:985 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:286
+PRESENT function provide at tmp/anyhow/src/error.rs:1002 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:756
+PRESENT function chain at tmp/anyhow/src/error.rs:1010 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:315
+PRESENT function source at tmp/anyhow/src/error.rs:1019 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:754
+PRESENT function provide at tmp/anyhow/src/error.rs:1024 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:756
+PRESENT function fmt at tmp/anyhow/src/error.rs:1033 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:514
+PRESENT function fmt at tmp/anyhow/src/error.rs:1042 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:514
+MISSING_SYMBOL function from at tmp/anyhow/src/error.rs:1050
+MISSING_SYMBOL function from at tmp/anyhow/src/error.rs:1058
+MISSING_SYMBOL function from at tmp/anyhow/src/error.rs:1066
+PRESENT function as_ref at tmp/anyhow/src/error.rs:1073 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:764
+PRESENT function as_ref at tmp/anyhow/src/error.rs:1080 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:764
+EXTRA_TARGET_SYMBOL type FnCallback at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:38
+EXTRA_TARGET_SYMBOL function FnCallback::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:39
+EXTRA_TARGET_SYMBOL type FnCallback1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:42
+EXTRA_TARGET_SYMBOL function FnCallback1::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:43
+EXTRA_TARGET_SYMBOL type FnCallback2 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:46
+EXTRA_TARGET_SYMBOL function FnCallback2::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:47
+EXTRA_TARGET_SYMBOL type FnCallback3 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:50
+EXTRA_TARGET_SYMBOL function FnCallback3::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:51
+EXTRA_TARGET_SYMBOL type FnCallback4 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:54
+EXTRA_TARGET_SYMBOL function FnCallback4::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:55
+EXTRA_TARGET_SYMBOL type FnCallback5 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:58
+EXTRA_TARGET_SYMBOL function FnCallback5::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:59
+EXTRA_TARGET_SYMBOL function isMatch at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:334
+EXTRA_TARGET_SYMBOL function fromError at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:501
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectDrop at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:524
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectRef at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:525
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectBoxed at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:526
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectReallocateBoxed at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:527
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectDowncast at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:528
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectDropRest at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:529
+EXTRA_TARGET_SYMBOL property ErrorVTable::objectBacktrace at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:530
+EXTRA_TARGET_SYMBOL property ErrorImpl::vtable at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:658
+EXTRA_TARGET_SYMBOL property ErrorImpl::backtrace at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:659
+EXTRA_TARGET_SYMBOL property ErrorImpl::obj at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:662
+EXTRA_TARGET_SYMBOL function ErrorImpl::erase at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:664
+EXTRA_TARGET_SYMBOL function ErrorImpl::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:671
+EXTRA_TARGET_SYMBOL function ErrorImpl::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:673
+EXTRA_TARGET_SYMBOL function ErrorImpl::Companion::error at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:676
+EXTRA_TARGET_SYMBOL function ErrorImpl::Companion::errorMut at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:682
+EXTRA_TARGET_SYMBOL function ErrorImpl::Companion::backtrace at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:688
+EXTRA_TARGET_SYMBOL function ErrorImpl::Companion::provide at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:698
+EXTRA_TARGET_SYMBOL function ErrorImpl::Companion::chain at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:709
+EXTRA_TARGET_SYMBOL property ContextError::context at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:723
+EXTRA_TARGET_SYMBOL property ContextError::error at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:724
+EXTRA_TARGET_SYMBOL function ContextError::Companion::typeLayout at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:727
+EXTRA_TARGET_SYMBOL function fromBoxStdError at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:760
+EXTRA_TARGET_SYMBOL function fromBoxStdErrorError at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:762
+EXTRA_TARGET_SYMBOL function asRefStdError at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/error/Error.kt:766
+PRESENT function display at tmp/anyhow/src/fmt.rs:7 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:15
+PRESENT function debug at tmp/anyhow/src/fmt.rs:20 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:26
+PRESENT type Indented at tmp/anyhow/src/fmt.rs:69 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:70
+PRESENT function write_str at tmp/anyhow/src/fmt.rs:79 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:78
 MISSING_SYMBOL function one_digit at tmp/anyhow/src/fmt.rs:109
 MISSING_SYMBOL function two_digits at tmp/anyhow/src/fmt.rs:126
 MISSING_SYMBOL function no_digits at tmp/anyhow/src/fmt.rs:143
-EXTRA_TARGET_SYMBOL function formatDebug at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:28
-EXTRA_TARGET_SYMBOL property Indented::inner at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:100
-EXTRA_TARGET_SYMBOL property Indented::number at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:101
-EXTRA_TARGET_SYMBOL property Indented::started at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Fmt.kt:102
-EXTRA_TARGET_SYMBOL type IndentedTest at src/commonTest/kotlin/io/github/kotlinmania/anyhow/FmtTest.kt:7
-EXTRA_TARGET_SYMBOL function IndentedTest::oneDigit at src/commonTest/kotlin/io/github/kotlinmania/anyhow/FmtTest.kt:8
-EXTRA_TARGET_SYMBOL function IndentedTest::twoDigits at src/commonTest/kotlin/io/github/kotlinmania/anyhow/FmtTest.kt:23
-EXTRA_TARGET_SYMBOL function IndentedTest::noDigits at src/commonTest/kotlin/io/github/kotlinmania/anyhow/FmtTest.kt:38
-PRESENT type Adhoc at tmp/anyhow/src/kind.rs:55 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:16
-PRESENT type AdhocKind at tmp/anyhow/src/kind.rs:58 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:18
-PRESENT function AdhocKind::anyhow_kind at tmp/anyhow/src/kind.rs:60 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:19
-PRESENT function new at tmp/anyhow/src/kind.rs:69 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:38
-PRESENT type Trait at tmp/anyhow/src/kind.rs:77 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:24
-PRESENT type TraitKind at tmp/anyhow/src/kind.rs:80 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:26
-PRESENT function TraitKind::anyhow_kind at tmp/anyhow/src/kind.rs:82 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:27
-PRESENT function new at tmp/anyhow/src/kind.rs:91 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:38
-PRESENT type Boxed at tmp/anyhow/src/kind.rs:100 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:36
-PRESENT type BoxedKind at tmp/anyhow/src/kind.rs:104 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:32
-PRESENT function BoxedKind::anyhow_kind at tmp/anyhow/src/kind.rs:106 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:33
-PRESENT function new at tmp/anyhow/src/kind.rs:117 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:38
-EXTRA_TARGET_SYMBOL type ErrorConvertible at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:46
-EXTRA_TARGET_SYMBOL function ErrorConvertible::intoError at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Kind.kt:47
+EXTRA_TARGET_SYMBOL property Indented::inner at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:71
+EXTRA_TARGET_SYMBOL property Indented::number at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:72
+EXTRA_TARGET_SYMBOL property Indented::started at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/fmt/Fmt.kt:73
+PRESENT type Adhoc at tmp/anyhow/src/kind.rs:55 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:11
+PRESENT type AdhocKind at tmp/anyhow/src/kind.rs:58 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:17
+PRESENT function AdhocKind::anyhow_kind at tmp/anyhow/src/kind.rs:60 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:18
+MISSING_SYMBOL function new at tmp/anyhow/src/kind.rs:69
+PRESENT type Trait at tmp/anyhow/src/kind.rs:77 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:21
+PRESENT type TraitKind at tmp/anyhow/src/kind.rs:80 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:27
+PRESENT function TraitKind::anyhow_kind at tmp/anyhow/src/kind.rs:82 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:28
+MISSING_SYMBOL function new at tmp/anyhow/src/kind.rs:91
+PRESENT type Boxed at tmp/anyhow/src/kind.rs:100 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:31
+PRESENT type BoxedKind at tmp/anyhow/src/kind.rs:104 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:44
+PRESENT function BoxedKind::anyhow_kind at tmp/anyhow/src/kind.rs:106 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:45
+MISSING_SYMBOL function new at tmp/anyhow/src/kind.rs:117
+EXTRA_TARGET_SYMBOL function Adhoc::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:12
+EXTRA_TARGET_SYMBOL function Trait::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:22
+EXTRA_TARGET_SYMBOL function Boxed::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:32
+EXTRA_TARGET_SYMBOL function anyhowKind at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/kind/Kind.kt:48
 MISSING_FILE lib.rs
 MISSING_SYMBOL type StdError at tmp/anyhow/src/lib.rs:279
 MISSING_SYMBOL function StdError::source at tmp/anyhow/src/lib.rs:280
@@ -640,75 +848,111 @@ MISSING_SYMBOL function not at tmp/anyhow/src/lib.rs:723
 PARSER_REVIEW tmp/anyhow/src/macros.rs: parser errors; symbol inventory may be incomplete
 PARSER_REVIEW tmp/anyhow/src/macros.rs:165-165: ERROR ERROR
 PARSER_REVIEW tmp/anyhow/src/macros.rs:165-165: ERROR ERROR
-EXTRA_TARGET_SYMBOL function anyhow at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:25
-EXTRA_TARGET_SYMBOL function anyhow at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:27
-EXTRA_TARGET_SYMBOL function bail at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:50
-EXTRA_TARGET_SYMBOL function bail at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:52
-EXTRA_TARGET_SYMBOL function ensure at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:68
-EXTRA_TARGET_SYMBOL function ensure at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Macros.kt:73
+EXTRA_TARGET_SYMBOL property BAIL_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:4
+EXTRA_TARGET_SYMBOL property BAIL_TEMPLATE_1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:6
+EXTRA_TARGET_SYMBOL property BAIL_TEMPLATE_2 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:8
+EXTRA_TARGET_SYMBOL property ENSURE_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:10
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:12
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE_1 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:14
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE_2 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:16
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE_ALT at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:18
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE_1_ALT at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:20
+EXTRA_TARGET_SYMBOL property ANYHOW_TEMPLATE_2_ALT at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:22
+EXTRA_TARGET_SYMBOL function bail at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:82
+EXTRA_TARGET_SYMBOL function ensure at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:90
+EXTRA_TARGET_SYMBOL function anyhow at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:122
+EXTRA_TARGET_SYMBOL function anyhowMacro at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/macros/Macros.kt:130
 MISSING_SYMBOL property _ at tmp/anyhow/src/nightly.rs:13
-PRESENT type MyError at tmp/anyhow/src/nightly.rs:16 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:8
-PRESENT function fmt at tmp/anyhow/src/nightly.rs:19 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:14
-PRESENT function fmt at tmp/anyhow/src/nightly.rs:25 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:14
-PRESENT function provide at tmp/anyhow/src/nightly.rs:31 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:38
+PRESENT type MyError at tmp/anyhow/src/nightly.rs:16 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:10
+MISSING_SYMBOL function fmt at tmp/anyhow/src/nightly.rs:19
+MISSING_SYMBOL function fmt at tmp/anyhow/src/nightly.rs:25
+PRESENT function provide at tmp/anyhow/src/nightly.rs:31 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:42
 MISSING_SYMBOL property _ at tmp/anyhow/src/nightly.rs:39
-PRESENT function request_ref_backtrace at tmp/anyhow/src/nightly.rs:41 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:23
-PRESENT function request_ref at tmp/anyhow/src/nightly.rs:45 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:25
-PRESENT function provide_ref_backtrace at tmp/anyhow/src/nightly.rs:52 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:31
-PRESENT function provide at tmp/anyhow/src/nightly.rs:56 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:38
-EXTRA_TARGET_SYMBOL property MyError::backtrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:9
-EXTRA_TARGET_SYMBOL type Nightly at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:45
-EXTRA_TARGET_SYMBOL type Nightly::Request at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:49
-EXTRA_TARGET_SYMBOL property Nightly::Request::backtrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:50
-EXTRA_TARGET_SYMBOL function Nightly::Request::provideRef at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:52
-EXTRA_TARGET_SYMBOL function Nightly::requestRefBacktrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:57
-EXTRA_TARGET_SYMBOL function Nightly::provideRefBacktrace at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:59
-EXTRA_TARGET_SYMBOL function Nightly::provide at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Nightly.kt:66
-PRESENT type Own at tmp/anyhow/src/ptr.rs:6 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:4
-PRESENT function clone at tmp/anyhow/src/ptr.rs:23 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:48
-PRESENT function new at tmp/anyhow/src/ptr.rs:32 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:30
-PRESENT function cast at tmp/anyhow/src/ptr.rs:38 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:52
-PRESENT function boxed at tmp/anyhow/src/ptr.rs:44 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:16
-PRESENT function by_ref at tmp/anyhow/src/ptr.rs:48 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:54
-PRESENT function by_mut at tmp/anyhow/src/ptr.rs:55 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:36
-PRESENT type Ref at tmp/anyhow/src/ptr.rs:64 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:22
-PRESENT function clone at tmp/anyhow/src/ptr.rs:78 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:48
-PRESENT function new at tmp/anyhow/src/ptr.rs:87 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:30
-PRESENT function from_raw at tmp/anyhow/src/ptr.rs:94 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:50
-PRESENT function cast at tmp/anyhow/src/ptr.rs:101 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:52
-PRESENT function by_mut at tmp/anyhow/src/ptr.rs:108 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:36
-PRESENT function as_ptr at tmp/anyhow/src/ptr.rs:115 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:38
-PRESENT function deref at tmp/anyhow/src/ptr.rs:119 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:40
-PRESENT type Mut at tmp/anyhow/src/ptr.rs:125 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:42
-PRESENT function clone at tmp/anyhow/src/ptr.rs:139 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:48
-PRESENT function cast at tmp/anyhow/src/ptr.rs:148 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:52
-PRESENT function by_ref at tmp/anyhow/src/ptr.rs:155 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:54
-PRESENT function extend at tmp/anyhow/src/ptr.rs:162 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:56
-PRESENT function deref_mut at tmp/anyhow/src/ptr.rs:169 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:58
-PRESENT function read at tmp/anyhow/src/ptr.rs:175 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:60
-PRESENT type CastTo at tmp/anyhow/src/ptr.rs:181 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:63
+PRESENT function request_ref_backtrace at tmp/anyhow/src/nightly.rs:41 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:34
+PRESENT function request_ref at tmp/anyhow/src/nightly.rs:45 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:36
+PRESENT function provide_ref_backtrace at tmp/anyhow/src/nightly.rs:52 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:38
+PRESENT function provide at tmp/anyhow/src/nightly.rs:56 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:42
+EXTRA_TARGET_SYMBOL property MyError::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:11
+EXTRA_TARGET_SYMBOL property MyError::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:13
+EXTRA_TARGET_SYMBOL function MyError::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:19
+EXTRA_TARGET_SYMBOL function MyError::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:23
+EXTRA_TARGET_SYMBOL function MyError::provide at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/nightly/Nightly.kt:27
+PRESENT type Own at tmp/anyhow/src/ptr.rs:6 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:24
+MISSING_SYMBOL function clone at tmp/anyhow/src/ptr.rs:23
+MISSING_SYMBOL function new at tmp/anyhow/src/ptr.rs:32
+MISSING_SYMBOL function cast at tmp/anyhow/src/ptr.rs:38
+MISSING_SYMBOL function boxed at tmp/anyhow/src/ptr.rs:44
+MISSING_SYMBOL function by_ref at tmp/anyhow/src/ptr.rs:48
+MISSING_SYMBOL function by_mut at tmp/anyhow/src/ptr.rs:55
+PRESENT type Ref at tmp/anyhow/src/ptr.rs:64 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:55
+MISSING_SYMBOL function clone at tmp/anyhow/src/ptr.rs:78
+MISSING_SYMBOL function new at tmp/anyhow/src/ptr.rs:87
+MISSING_SYMBOL function from_raw at tmp/anyhow/src/ptr.rs:94
+MISSING_SYMBOL function cast at tmp/anyhow/src/ptr.rs:101
+MISSING_SYMBOL function by_mut at tmp/anyhow/src/ptr.rs:108
+MISSING_SYMBOL function as_ptr at tmp/anyhow/src/ptr.rs:115
+MISSING_SYMBOL function deref at tmp/anyhow/src/ptr.rs:119
+PRESENT type Mut at tmp/anyhow/src/ptr.rs:125 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:76
+MISSING_SYMBOL function clone at tmp/anyhow/src/ptr.rs:139
+MISSING_SYMBOL function cast at tmp/anyhow/src/ptr.rs:148
+MISSING_SYMBOL function by_ref at tmp/anyhow/src/ptr.rs:155
+MISSING_SYMBOL function extend at tmp/anyhow/src/ptr.rs:162
+MISSING_SYMBOL function deref_mut at tmp/anyhow/src/ptr.rs:169
+MISSING_SYMBOL function read at tmp/anyhow/src/ptr.rs:175
+PRESENT type CastTo at tmp/anyhow/src/ptr.rs:181 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:96
 MISSING_SYMBOL type_alias Target at tmp/anyhow/src/ptr.rs:186
-EXTRA_TARGET_SYMBOL property Own::ptr at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:5
-EXTRA_TARGET_SYMBOL property Ref::ptr at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:23
-EXTRA_TARGET_SYMBOL property Mut::ptr at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:43
-EXTRA_TARGET_SYMBOL type CastTo::Target at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Ptr.kt:64
-PRESENT type MessageError at tmp/anyhow/src/wrapper.rs:11 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:4
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:17 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:26 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT type DisplayError at tmp/anyhow/src/wrapper.rs:34 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:17
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:40 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:49 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT type BoxedError at tmp/anyhow/src/wrapper.rs:58 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:30
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:62 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT function fmt at tmp/anyhow/src/wrapper.rs:69 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:42
-PRESENT function source at tmp/anyhow/src/wrapper.rs:76 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:47
-PRESENT function provide at tmp/anyhow/src/wrapper.rs:81 -> src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:49
-EXTRA_TARGET_SYMBOL property MessageError::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:5
-EXTRA_TARGET_SYMBOL function MessageError::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:7
-EXTRA_TARGET_SYMBOL property DisplayError::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:18
-EXTRA_TARGET_SYMBOL function DisplayError::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:20
-EXTRA_TARGET_SYMBOL property BoxedError::value at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:31
-EXTRA_TARGET_SYMBOL function BoxedError::source at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:33
-EXTRA_TARGET_SYMBOL function BoxedError::toString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:35
-EXTRA_TARGET_SYMBOL function BoxedError::debugString at src/commonMain/kotlin/io/github/kotlinmania/anyhow/Wrapper.kt:37
-Inventory totals: present=177, declaration_only=0, missing=27
+EXTRA_TARGET_SYMBOL property Own::fieldStorage at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:25
+EXTRA_TARGET_SYMBOL property Own::fieldLayout at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:26
+EXTRA_TARGET_SYMBOL property Own::ptr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:28
+EXTRA_TARGET_SYMBOL function Own::pointerLayout at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:34
+EXTRA_TARGET_SYMBOL function Own::clone at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:36
+EXTRA_TARGET_SYMBOL function Own::cast at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:38
+EXTRA_TARGET_SYMBOL function Own::boxed at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:40
+EXTRA_TARGET_SYMBOL function Own::byRef at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:42
+EXTRA_TARGET_SYMBOL function Own::byMut at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:44
+EXTRA_TARGET_SYMBOL function Own::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:47
+EXTRA_TARGET_SYMBOL function Own::Companion::fromFieldStorage at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:49
+EXTRA_TARGET_SYMBOL function Own::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:51
+EXTRA_TARGET_SYMBOL property Ref::ptr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:56
+EXTRA_TARGET_SYMBOL property Ref::lifetime at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:57
+EXTRA_TARGET_SYMBOL function Ref::clone at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:59
+EXTRA_TARGET_SYMBOL function Ref::cast at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:61
+EXTRA_TARGET_SYMBOL function Ref::byMut at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:63
+EXTRA_TARGET_SYMBOL function Ref::asPtr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:65
+EXTRA_TARGET_SYMBOL function Ref::deref at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:67
+EXTRA_TARGET_SYMBOL function Ref::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:70
+EXTRA_TARGET_SYMBOL function Ref::Companion::fromRaw at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:72
+EXTRA_TARGET_SYMBOL property Mut::ptr at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:77
+EXTRA_TARGET_SYMBOL property Mut::lifetime at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:78
+EXTRA_TARGET_SYMBOL function Mut::clone at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:80
+EXTRA_TARGET_SYMBOL function Mut::cast at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:82
+EXTRA_TARGET_SYMBOL function Mut::byRef at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:84
+EXTRA_TARGET_SYMBOL function Mut::extend at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:86
+EXTRA_TARGET_SYMBOL function Mut::derefMut at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:88
+EXTRA_TARGET_SYMBOL function Mut::read at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/ptr/Ptr.kt:90
+PRESENT type MessageError at tmp/anyhow/src/wrapper.rs:11 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:9
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:17
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:26
+PRESENT type DisplayError at tmp/anyhow/src/wrapper.rs:34 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:25
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:40
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:49
+PRESENT type BoxedError at tmp/anyhow/src/wrapper.rs:58 -> src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:41
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:62
+MISSING_SYMBOL function fmt at tmp/anyhow/src/wrapper.rs:69
+MISSING_SYMBOL function source at tmp/anyhow/src/wrapper.rs:76
+MISSING_SYMBOL function provide at tmp/anyhow/src/wrapper.rs:81
+EXTRA_TARGET_SYMBOL property MessageError::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:10
+EXTRA_TARGET_SYMBOL property MessageError::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:12
+EXTRA_TARGET_SYMBOL function MessageError::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:18
+EXTRA_TARGET_SYMBOL function MessageError::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:20
+EXTRA_TARGET_SYMBOL property DisplayError::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:26
+EXTRA_TARGET_SYMBOL property DisplayError::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:28
+EXTRA_TARGET_SYMBOL function DisplayError::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:34
+EXTRA_TARGET_SYMBOL function DisplayError::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:36
+EXTRA_TARGET_SYMBOL property BoxedError::value at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:42
+EXTRA_TARGET_SYMBOL property BoxedError::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:44
+EXTRA_TARGET_SYMBOL function BoxedError::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:50
+EXTRA_TARGET_SYMBOL function BoxedError::fmtDisplay at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:52
+EXTRA_TARGET_SYMBOL function BoxedError::source at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:54
+EXTRA_TARGET_SYMBOL function BoxedError::provide at src/common/commonMain/kotlin/io/github/kotlinmania/anyhow/wrapper/Wrapper.kt:56
+Inventory totals: present=111, declaration_only=0, missing=93

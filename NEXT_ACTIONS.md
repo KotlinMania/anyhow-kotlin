@@ -5,11 +5,11 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 11/12 (91.7%)
-- **Function parity:** 142/142 matched (target 213) — 100.0%
-- **Class/type parity:** 37/37 matched (target 55) — 100.0%
-- **Combined symbol parity:** 179/179 matched (target 268) — 100.0%
-- **Average inline-code cosine:** 0.20 (function body across 11 matched files)
-- **Average documentation cosine:** 0.15 (doc text across 11 matched files)
+- **Function parity:** 123/142 matched (target 176) — 86.6%
+- **Class/type parity:** 33/37 matched (target 46) — 89.2%
+- **Combined symbol parity:** 156/179 matched (target 222) — 87.2%
+- **Average inline-code cosine:** 0.23 (function body across 11 matched files)
+- **Average documentation cosine:** 0.16 (doc text across 11 matched files)
 - **Cheat-zeroed Files:** 1
 - **Critical Issues:** 11 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
@@ -31,122 +31,124 @@ Every matched file is listed below with function and type symbol parity.
 
 ### 1. error
 
-- **Target:** `anyhow.StdError`
-- **Similarity:** 0.26
+- **Target:** `error.Error`
+- **Similarity:** 0.32
 - **Dependents:** 3
-- **Priority Score:** 3005907.5
-- **Functions:** 55/55 matched (target 78)
-- **Missing functions:** _none_
-- **Types:** 4/4 matched (target 5)
-- **Missing types:** _none_
+- **Priority Score:** 3095906.8
+- **Functions:** 47/55 matched (target 58)
+- **Missing functions:** `is`, `from`, `fmt`, `fmt`, `from`, `from`, `from`, `as_ref`
+- **Types:** 3/4 matched (target 9)
+- **Missing types:** `Target`
+- **Lint issues:** 3
 
 ### 2. ptr
 
-- **Target:** `anyhow.Ptr`
-- **Similarity:** 0.10
+- **Target:** `ptr.Ptr`
+- **Similarity:** 0.24
 - **Dependents:** 2
-- **Priority Score:** 2002409.0
-- **Functions:** 19/19 matched (target 20)
+- **Priority Score:** 2012407.6
+- **Functions:** 19/19 matched (target 22)
 - **Missing functions:** _none_
-- **Types:** 5/5 matched
-- **Missing types:** _none_
+- **Types:** 4/5 matched (target 4)
+- **Missing types:** `Target`
 
 ### 3. backtrace
 
-- **Target:** `anyhow.Backtrace`
-- **Similarity:** 0.13
+- **Target:** `backtrace.Backtrace`
+- **Similarity:** 0.41
 - **Dependents:** 2
-- **Priority Score:** 2002308.8
-- **Functions:** 15/15 matched (target 19)
-- **Missing functions:** _none_
+- **Priority Score:** 2012305.9
+- **Functions:** 14/15 matched (target 38)
+- **Missing functions:** `fmt`
 - **Types:** 8/8 matched (target 13)
 - **Missing types:** _none_
 
 ### 4. chain
 
-- **Target:** `anyhow.Chain`
-- **Similarity:** 0.25
+- **Target:** `chain.Chain`
+- **Similarity:** 0.34
 - **Dependents:** 2
-- **Priority Score:** 2000907.5
-- **Functions:** 6/6 matched (target 9)
+- **Priority Score:** 2010906.6
+- **Functions:** 6/6 matched (target 8)
 - **Missing functions:** _none_
-- **Types:** 3/3 matched (target 6)
-- **Missing types:** _none_
+- **Types:** 2/3 matched (target 4)
+- **Missing types:** `Item`
 
 ### 5. fmt
 
-- **Target:** `anyhow.Fmt`
-- **Similarity:** 0.29
+- **Target:** `fmt.Fmt`
+- **Similarity:** 0.12
 - **Dependents:** 1
-- **Priority Score:** 1000707.1
-- **Functions:** 6/6 matched (target 7)
-- **Missing functions:** _none_
-- **Types:** 1/1 matched (target 2)
+- **Priority Score:** 1030708.8
+- **Functions:** 3/6 matched (target 3)
+- **Missing functions:** `one_digit`, `two_digits`, `no_digits`
+- **Types:** 1/1 matched
 - **Missing types:** _none_
-- **Tests:** 3/3 matched
+- **Tests:** 0/3 matched
 
 ### 6. context
 
-- **Target:** `anyhow.Context`
-- **Similarity:** 0.21
+- **Target:** `context.Context`
+- **Similarity:** 0.19
 - **Dependents:** 0
-- **Priority Score:** 1707.9
-- **Functions:** 14/14 matched (target 33)
-- **Missing functions:** _none_
-- **Types:** 3/3 matched (target 8)
-- **Missing types:** _none_
+- **Priority Score:** 31708.1
+- **Functions:** 12/14 matched (target 12)
+- **Missing functions:** `ext_context`, `fmt`
+- **Types:** 2/3 matched (target 2)
+- **Missing types:** `Sealed`
 
-### 7. kind
+### 7. wrapper
 
-- **Target:** `anyhow.Kind`
-- **Similarity:** 0.29
+- **Target:** `wrapper.Wrapper`
+- **Similarity:** 0.05
 - **Dependents:** 0
-- **Priority Score:** 1207.1
-- **Functions:** 6/6 matched
-- **Missing functions:** _none_
-- **Types:** 6/6 matched (target 7)
-- **Missing types:** _none_
-
-### 8. wrapper
-
-- **Target:** `anyhow.Wrapper`
-- **Similarity:** 0.12
-- **Dependents:** 0
-- **Priority Score:** 1108.8
-- **Functions:** 8/8 matched (target 13)
-- **Missing functions:** _none_
+- **Priority Score:** 31109.5
+- **Functions:** 5/8 matched
+- **Missing functions:** `fmt`, `fmt`, `fmt`
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 9. ensure
+### 8. ensure
 
-- **Target:** `anyhow.Ensure`
-- **Similarity:** 0.23
+- **Target:** `ensure.Ensure`
+- **Similarity:** 0.24
 - **Dependents:** 0
-- **Priority Score:** 907.7
-- **Functions:** 6/6 matched (target 11)
-- **Missing functions:** _none_
+- **Priority Score:** 10907.6
+- **Functions:** 5/6 matched (target 9)
+- **Missing functions:** `__dispatch_ensure`
 - **Types:** 3/3 matched
 - **Missing types:** _none_
 
-### 10. nightly
+### 9. nightly
 
-- **Target:** `anyhow.Nightly`
-- **Similarity:** 0.30
+- **Target:** `nightly.Nightly`
+- **Similarity:** 0.41
 - **Dependents:** 0
-- **Priority Score:** 807.0
-- **Functions:** 7/7 matched (target 11)
+- **Priority Score:** 10805.9
+- **Functions:** 6/7 matched
+- **Missing functions:** `fmt`
+- **Types:** 1/1 matched
+- **Missing types:** _none_
+- **Lint issues:** 2
+
+### 10. kind
+
+- **Target:** `kind.Kind`
+- **Similarity:** 0.24
+- **Dependents:** 0
+- **Priority Score:** 1207.6
+- **Functions:** 6/6 matched (target 7)
 - **Missing functions:** _none_
-- **Types:** 1/1 matched (target 3)
+- **Types:** 6/6 matched
 - **Missing types:** _none_
 
 ### 11. macros
 
-- **Target:** `anyhow.Macros [ZERO]`
+- **Target:** `macros.Macros [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
 - **Priority Score:** 10.0
-- **Functions:** 0/0 matched (target 6)
+- **Functions:** 0/0 matched (target 4)
 - **Missing functions:** _none_
 - **Types:** 0/0 matched
 - **Missing types:** _none_
